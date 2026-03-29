@@ -23,7 +23,8 @@ class XMLLoader:
         if not os.path.exists(self._path):
             raise FileNotFoundError(f"XML file not found: {self._path}")
 
-        root = ET.parse(self._path).getroot()
+        with open(self._path, encoding=self._encoding) as f:
+            root = ET.parse(f).getroot()
 
         if self._tags:
             text_parts = [
